@@ -38,7 +38,7 @@ Required keys resolve through Hermes' secret scope first, then the process envir
 | OpenAI Decisions | `OPENAI_API_KEY` | None; empty `scorer_model` uses `gpt-6-luna` |
 | OpenRouter | `OPENROUTER_API_KEY` | Explicit `scorer_model` naming an OpenRouter decision model |
 | Cloudflare | `CLOUDFLARE_AUTH_TOKEN` | 32-character hexadecimal `cloudflare_account_id` |
-| Nace | `NACE_API_KEY` (legacy `DREX_API_KEY` also accepted) | None; `nace_model` defaults to `drex-v2.0` |
+| Nace | `NACE_API_KEY` (legacy `DREX_API_KEY` also accepted) | None; `nace_model` defaults to `drex-v2.0`, a retired id Drex answers with `drex-max-v1.2`; set `drex-latest` |
 | Custom, `custom_auth: none` | No key lookup | Exact endpoint and explicit model |
 | Custom, `custom_auth: bearer` | `CUSTOM_SCORER_API_KEY` | Exact endpoint and explicit model |
 
@@ -138,10 +138,10 @@ Create a key in the [Nace console](https://console.nace.ai) and make it availabl
 settings:
   mode: auto
   scorer_provider: nace
-  nace_model: drex-v2.0
+  nace_model: drex-latest
 ```
 
-The plugin posts to `https://console.nace.ai/v1/systemone`. Set `NACE_BASE_URL` in the serving environment to use another base; a bare host or `/v1` base gets `/v1/systemone` appended. `drex-v2.0` is pinned; `drex-latest` is an alias that moves on dates Nace announces. Drex answers requests beyond its documented state limits with an older model at that model's price; the plugin does not retry or upgrade. Nace bills only successful (HTTP 200) answers. A missing key, no credit (402), rate limit (429) or server error fails open for that turn and never falls back to Jev.
+The plugin posts to `https://console.nace.ai/v1/systemone`. Set `NACE_BASE_URL` in the serving environment to use another base; a bare host or `/v1` base gets `/v1/systemone` appended. The default `nace_model` is `drex-v2.0`, a retired id Drex answers with `drex-max-v1.2`; set `drex-latest`, an alias (now `drex-max-v1.2`) that moves on dates Nace announces. Drex answers requests beyond its documented state limits with an older model at that model's price; the plugin does not retry or upgrade. Nace bills only successful (HTTP 200) answers. A missing key, no credit (402), rate limit (429) or server error fails open for that turn and never falls back to Jev.
 
 ### Custom hosted or local endpoint
 
@@ -179,7 +179,7 @@ The defaults below match `middleware.DEFAULTS` and the manifest settings schema.
 | `scorer_model` | empty | Optional for OpenAI Decisions; required for OpenRouter/custom |
 | `cloudflare_account_id` | empty | Cloudflare account ID |
 | `cloudflare_model` | `clef` | `clef`, `clef-flash` or `clef-omni` |
-| `nace_model` | `drex-v2.0` | Nace Drex model name |
+| `nace_model` | `drex-v2.0` | Nace Drex model name; the default is a retired id Drex answers with `drex-max-v1.2`, so set `drex-latest` |
 | `custom_endpoint` | empty | Exact HTTP(S) scoring URL |
 | `custom_api_format` | `systemone` | `systemone` only; `chat_completions` was removed and fails open as `unsupported_api_format`; exact-choice routes require named-choice support |
 | `custom_auth` | `none` | `none` or `bearer` |
