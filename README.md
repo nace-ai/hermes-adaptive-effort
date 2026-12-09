@@ -4,7 +4,7 @@
 
 A Hermes plugin that asks a separate scorer to judge a task, then adjusts the reasoning effort of the outgoing model request.
 
-Your conversation model still answers the task. You choose the scorer: Jev (the default), OpenAI Decisions, an OpenRouter decision model (Decisions API), Cloudflare Clef / Clef Flash / Clef Omni, Nace Drex (`drex-v2.0`, key `NACE_API_KEY`), or a custom System One endpoint.
+Your conversation model still answers the task. You choose the scorer: Jev (the default), OpenAI Decisions, an OpenRouter decision model (Decisions API), Cloudflare Clef / Clef Flash / Clef Omni, Nace Drex (`drex-latest` recommended, key `NACE_API_KEY`), or a custom System One endpoint.
 
 > **Preview:** v0.3.0 is a pre-release. Live effort acceptance is only partially validated; see the [release notes](docs/releases/v0.3.0.md#validation-status--read-before-relying-on-it).
 
@@ -36,7 +36,7 @@ Any one scorer is enough; Jev is only the default. Pick one:
 | OpenAI Decisions | `openai_decision` | `OPENAI_API_KEY` | Nothing (`gpt-6-luna` by default) |
 | OpenRouter Decisions | `openrouter` | `OPENROUTER_API_KEY` | A decision model in `scorer_model` |
 | Cloudflare Clef | `cloudflare` | `CLOUDFLARE_AUTH_TOKEN` | Your 32-hex `cloudflare_account_id` |
-| Nace Drex | `nace` | `NACE_API_KEY` | Nothing (`drex-v2.0` by default) |
+| Nace Drex | `nace` | `NACE_API_KEY` | Nothing (`drex-v2.0` by default, a retired id Drex answers with `drex-max-v1.2`; set `drex-latest`) |
 | Custom / local System One server | `custom` | none, or `CUSTOM_SCORER_API_KEY` | `custom_endpoint` and `scorer_model` |
 
 Put the key in the `.env` file of the Hermes profile that serves your requests (`~/.hermes/.env` on Linux/macOS, `%LOCALAPPDATA%\hermes\.env` on Windows for the default profile), for example:
@@ -106,7 +106,7 @@ Create a key in the [Nace console](https://console.nace.ai) as `NACE_API_KEY` (t
 ```yaml
 settings:
   scorer_provider: nace
-  nace_model: drex-v2.0
+  nace_model: drex-latest
 ```
 
 </details>
